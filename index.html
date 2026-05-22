@@ -346,7 +346,7 @@
   <script>
     // ── CONFIGURAÇÃO ─────────────────────────────────────────
     // Substitua pela URL do seu Apps Script após implantar
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxQWoHolYdzfylCAA5O5_DTruv_h0Rc_R0uQv2sdy0I72ArEaM5arR52Micz3Zc4PQL/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwyqz3SggIOfwCntknNxiTGTdKBjG9BpAoMTY0GAGHe7r-6EO0LQVty2WcGVGlxgB8L/exec';
     const BASE_LINK = 'https://clinicasamuelorige.com.br/indica/';
 
     // ── PEGA CÓDIGO DA URL (?code=XXXXX) ────────────────────
@@ -390,29 +390,24 @@
       msg.className = 'form-msg';
 
       try {
-        const resp = await fetch(APPS_SCRIPT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            acao: 'nova_indicacao',
-            codigo_indicador: codigo,
-            nome_indicado: nome,
-            telefone_indicado: tel,
-          }),
+        const params = new URLSearchParams({
+          acao: 'nova_indicacao',
+          codigo_indicador: codigo,
+          nome_indicado: nome,
+          telefone_indicado: tel,
         });
-        const data = await resp.json();
 
-        if (data.ok) {
-          mostrarMsg(
-            `✅ Perfeito, ${nome.split(' ')[0]}! Nossa equipe vai entrar em contato pelo WhatsApp em breve para agendar sua consulta com ${data.desconto_indicado} de desconto.`,
-            'success'
-          );
-          btn.textContent = 'Enviado!';
-        } else {
-          mostrarMsg('❌ ' + (data.erro || 'Erro ao enviar. Tente novamente.'), 'error');
-          btn.disabled = false;
-          btn.textContent = 'Quero meu desconto de 30%';
-        }
+        const resp = await fetch(APPS_SCRIPT_URL + '?' + params.toString(), {
+          method: 'GET',
+          mode: 'no-cors',
+        });
+
+        // no-cors não permite ler a resposta — assumimos sucesso se não houve erro de rede
+        mostrarMsg(
+          `✅ Perfeito, ${nome.split(' ')[0]}! Nossa equipe vai entrar em contato pelo WhatsApp em breve para agendar sua consulta com 30% de desconto.`,
+          'success'
+        );
+        btn.textContent = 'Enviado!';
       } catch (err) {
         mostrarMsg('❌ Erro de conexão. Tente novamente ou ligue para a clínica.', 'error');
         btn.disabled = false;
