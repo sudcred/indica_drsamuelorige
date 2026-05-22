@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indique & Ganhe · Dr. Samuel Orige</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream:  #F5F0E8;
+      --gold:   #B8945A;
+      --gold-lt:#D4B07A;
+      --ink:    #1A1612;
+      --ink-60: rgba(26,22,18,.6);
+      --ink-20: rgba(26,22,18,.12);
+      --white:  #FEFCF8;
+      --green:  #4A7C59;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 999; opacity: .5;
+    }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 28px 48px; position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100; background: rgba(245,240,232,.85);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--ink-20);
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', serif; font-weight: 400;
+      font-size: 1.15rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--ink); line-height: 1.2;
+    }
+    .logo span { color: var(--gold); }
+    .header-tag {
+      font-size: .68rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--gold); border: 1px solid var(--gold);
+      padding: 5px 14px; border-radius: 100px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 140px 24px 80px; position: relative; overflow: hidden;
+    }
+    .hero-bg-circle {
+      position: absolute; border-radius: 50%;
+      background: radial-gradient(circle, rgba(184,148,90,.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-bg-circle.c1 { width: 700px; height: 700px; top: -200px; right: -180px; }
+    .hero-bg-circle.c2 { width: 500px; height: 500px; bottom: -100px; left: -150px; }
+    .eyebrow {
+      font-size: .7rem; letter-spacing: .28em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 28px; animation: fadeUp .8s ease both;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif; font-weight: 300;
+      font-size: clamp(3rem, 8vw, 6.5rem); line-height: 1.0; color: var(--ink);
+      max-width: 800px; margin-bottom: 12px; animation: fadeUp .8s .12s ease both;
+    }
+    .hero h1 em { font-style: italic; color: var(--gold); }
+    .hero-sub {
+      font-size: 1rem; line-height: 1.75; color: var(--ink-60);
+      max-width: 440px; margin: 24px auto 48px; animation: fadeUp .8s .22s ease both;
+    }
+
+    /* ── CODE BOX ── */
+    .code-box {
+      background: var(--white); border: 1px solid var(--ink-20); border-radius: 16px;
+      padding: 36px 40px; max-width: 480px; width: 100%; margin: 0 auto 48px;
+      box-shadow: 0 8px 48px rgba(26,22,18,.07); animation: fadeUp .8s .32s ease both;
+    }
+    .code-label { font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-60); margin-bottom: 14px; }
+    .code-display { font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; font-weight: 500; letter-spacing: .14em; color: var(--gold); margin-bottom: 22px; }
+    .code-link {
+      background: var(--cream); border: 1px solid var(--ink-20); border-radius: 10px;
+      padding: 12px 16px; font-size: .82rem; color: var(--ink-60);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 20px; word-break: break-all; text-align: left;
+    }
+    .copy-btn {
+      background: var(--gold); color: var(--white); border: none; border-radius: 8px;
+      padding: 8px 16px; font-family: 'Jost', sans-serif; font-size: .72rem;
+      font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      transition: background .2s, transform .15s;
+    }
+    .copy-btn:hover { background: var(--gold-lt); transform: translateY(-1px); }
+    .share-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .share-btn {
+      display: flex; align-items: center; gap: 8px;
+      border: 1px solid var(--ink-20); background: transparent;
+      border-radius: 100px; padding: 9px 20px; font-family: 'Jost', sans-serif;
+      font-size: .75rem; font-weight: 400; letter-spacing: .1em; color: var(--ink);
+      cursor: pointer; transition: border-color .2s, color .2s, transform .15s; text-decoration: none;
+    }
+    .share-btn:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-1px); }
+    .share-btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+    /* ── FORMULÁRIO DE INDICAÇÃO ── */
+    .form-section {
+      background: var(--white); padding: 100px 24px;
+    }
+    .section-label {
+      font-size: .68rem; letter-spacing: .28em; text-transform: uppercase;
+      color: var(--gold); text-align: center; margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif; font-weight: 300;
+      font-size: clamp(2rem, 5vw, 3.4rem); text-align: center;
+      line-height: 1.1; margin-bottom: 48px; max-width: 540px;
+      margin-left: auto; margin-right: auto;
+    }
+    .form-card {
+      max-width: 520px; margin: 0 auto;
+      background: var(--cream); border: 1px solid var(--ink-20);
+      border-radius: 20px; padding: 48px 40px;
+    }
+    .form-group { margin-bottom: 24px; }
+    .form-group label {
+      display: block; font-size: .7rem; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--ink-60); margin-bottom: 10px;
+    }
+    .form-group input {
+      width: 100%; background: var(--white); border: 1px solid var(--ink-20);
+      border-radius: 10px; padding: 14px 18px; font-family: 'Jost', sans-serif;
+      font-size: .95rem; font-weight: 300; color: var(--ink);
+      transition: border-color .2s; outline: none;
+    }
+    .form-group input:focus { border-color: var(--gold); }
+    .form-group input::placeholder { color: var(--ink-60); }
+    .submit-btn {
+      width: 100%; background: var(--ink); color: var(--white); border: none;
+      border-radius: 12px; padding: 18px; font-family: 'Jost', sans-serif;
+      font-size: .85rem; font-weight: 500; letter-spacing: .15em;
+      text-transform: uppercase; cursor: pointer;
+      transition: background .2s, transform .15s;
+    }
+    .submit-btn:hover { background: #2d2820; transform: translateY(-1px); }
+    .submit-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+    .form-msg {
+      margin-top: 20px; padding: 16px 20px; border-radius: 10px;
+      font-size: .85rem; line-height: 1.7; display: none;
+    }
+    .form-msg.success { background: #EBF4EE; color: var(--green); border: 1px solid #C3DFCb; display: block; }
+    .form-msg.error   { background: #FBF0EF; color: #8B3A35;    border: 1px solid #E8C5C3; display: block; }
+
+    /* ── STEPS ── */
+    .steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2px; max-width: 900px; margin: 0 auto;
+    }
+    .step {
+      background: var(--white); padding: 48px 36px; position: relative; transition: transform .3s;
+    }
+    .step:first-child { border-radius: 16px 0 0 16px; }
+    .step:last-child  { border-radius: 0 16px 16px 0; }
+    .step:hover { transform: translateY(-4px); z-index: 2; box-shadow: 0 16px 40px rgba(26,22,18,.09); }
+    .step-num { font-family: 'Cormorant Garamond', serif; font-size: 4rem; font-weight: 300; color: var(--ink-20); line-height: 1; margin-bottom: 20px; }
+    .step-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 400; margin-bottom: 12px; }
+    .step-desc { font-size: .85rem; line-height: 1.8; color: var(--ink-60); }
+
+    /* ── REWARDS ── */
+    .reward-section { background: var(--ink); color: var(--white); padding: 100px 24px; text-align: center; position: relative; overflow: hidden; }
+    .reward-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(184,148,90,.25) 0%, transparent 60%); pointer-events: none; }
+    .reward-cards { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; max-width: 760px; margin: 0 auto; }
+    .reward-card {
+      flex: 1; min-width: 240px; border: 1px solid rgba(255,255,255,.12); border-radius: 16px;
+      padding: 44px 32px; background: rgba(255,255,255,.04); backdrop-filter: blur(8px);
+      transition: border-color .3s, transform .3s;
+    }
+    .reward-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .reward-icon { font-size: 2rem; margin-bottom: 20px; }
+    .reward-who { font-size: .65rem; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-lt); margin-bottom: 12px; }
+    .reward-benefit { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 400; line-height: 1.25; color: var(--white); margin-bottom: 12px; }
+    .reward-note { font-size: .78rem; color: rgba(255,255,255,.45); line-height: 1.7; }
+
+    /* ── FAQ ── */
+    .faq-section { max-width: 640px; margin: 0 auto; padding: 100px 24px; }
+    .faq-item { border-bottom: 1px solid var(--ink-20); padding: 28px 0; }
+    .faq-q {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 500;
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      gap: 16px; user-select: none;
+    }
+    .faq-q::after { content: '+'; font-size: 1.4rem; font-weight: 300; color: var(--gold); flex-shrink: 0; transition: transform .3s; }
+    .faq-item.open .faq-q::after { transform: rotate(45deg); }
+    .faq-a { font-size: .88rem; line-height: 1.85; color: var(--ink-60); max-height: 0; overflow: hidden; transition: max-height .4s ease, padding .3s; }
+    .faq-item.open .faq-a { max-height: 300px; padding-top: 16px; }
+
+    footer { text-align: center; padding: 40px 24px; border-top: 1px solid var(--ink-20); font-size: .72rem; letter-spacing: .1em; color: var(--ink-60); }
+    footer a { color: var(--gold); text-decoration: none; }
+    .divider { width: 1px; height: 80px; background: linear-gradient(to bottom, transparent, var(--ink-20), transparent); margin: 0 auto; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+    .toast { position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--ink); color: var(--white); padding: 14px 28px; border-radius: 100px; font-size: .8rem; letter-spacing: .08em; z-index: 1000; transition: transform .4s cubic-bezier(.34,1.56,.64,1); pointer-events: none; white-space: nowrap; }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 600px) {
+      header { padding: 20px 24px; }
+      .code-box, .form-card { padding: 28px 20px; }
+      .step:first-child, .step:last-child { border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Dr. Samuel <span>Orige</span><br><small style="font-size:.6em;letter-spacing:.3em;color:var(--ink-60)">CIRURGIA PLÁSTICA</small></div>
+    <div class="header-tag">Programa Indica</div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-circle c1"></div>
+    <div class="hero-bg-circle c2"></div>
+    <div class="eyebrow">Programa de Indicação · Clínica Samuel Orige</div>
+    <h1>Indique.<br><em>Transforme.</em><br>Seja recompensado.</h1>
+    <p class="hero-sub">Compartilhe seu link com quem merece viver essa transformação. Quando a consulta for confirmada, você ganha R$&nbsp;100 em crédito na estética — e seu indicado ganha 30%&nbsp;de desconto na consulta.</p>
+
+    <div class="code-box">
+      <div class="code-label">Seu código de indicação</div>
+      <div class="code-display" id="codeDisplay">CARREGANDO...</div>
+      <div class="code-link">
+        <span id="linkText">—</span>
+        <button class="copy-btn" onclick="copyLink()">Copiar</button>
+      </div>
+      <div class="share-row">
+        <a class="share-btn" href="#" onclick="shareWhatsapp(); return false;">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+        <a class="share-btn" href="#" onclick="shareNative(); return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Compartilhar
+        </a>
+      </div>
+    </div>
+    <div class="divider"></div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section style="background:var(--cream); padding:100px 24px;">
+    <div class="section-label">Como funciona</div>
+    <h2 class="section-title">Três passos.<br>Uma transformação.</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">01</div><div class="step-title">Compartilhe seu link</div><p class="step-desc">Copie seu link exclusivo e envie para quem acredita que se beneficiaria com nossos procedimentos.</p></div>
+      <div class="step"><div class="step-num">02</div><div class="step-title">Indicado preenche o formulário</div><p class="step-desc">Seu indicado usa o link, preenche nome e WhatsApp, e nossa equipe entra em contato para agendar.</p></div>
+      <div class="step"><div class="step-num">03</div><div class="step-title">Ambos ganham</div><p class="step-desc">Consulta confirmada: você recebe R$&nbsp;100 em crédito na estética. O indicado ganha 30% de desconto.</p></div>
+    </div>
+  </section>
+
+  <!-- FORMULÁRIO DO INDICADO -->
+  <section class="form-section" id="indicar">
+    <div class="section-label">Para o indicado</div>
+    <h2 class="section-title">Fui indicado.<br><em>Quero meu desconto.</em></h2>
+
+    <div class="form-card">
+      <div class="form-group">
+        <label>Seu nome completo</label>
+        <input type="text" id="nomeIndicado" placeholder="Maria Silva" autocomplete="name" />
+      </div>
+      <div class="form-group">
+        <label>Seu WhatsApp</label>
+        <input type="tel" id="telIndicado" placeholder="(48) 99999-0000" autocomplete="tel" />
+      </div>
+      <div class="form-group" id="grupoCodigo" style="display:none">
+        <label>Código de quem te indicou</label>
+        <input type="text" id="codigoIndicador" placeholder="Ex: MARIA1234" style="text-transform:uppercase" />
+      </div>
+      <button class="submit-btn" id="btnEnviar" onclick="enviarIndicacao()">
+        Quero meu desconto de 30%
+      </button>
+      <div class="form-msg" id="formMsg"></div>
+    </div>
+  </section>
+
+  <!-- BENEFÍCIOS -->
+  <section class="reward-section">
+    <div class="section-label">Seus benefícios</div>
+    <h2 class="section-title" style="color:var(--white); margin-bottom:48px;">O que você<br><em style="color:var(--gold-lt)">e seu indicado</em> ganham</h2>
+    <div class="reward-cards">
+      <div class="reward-card">
+        <div class="reward-icon">✦</div>
+        <div class="reward-who">Quem indica</div>
+        <div class="reward-benefit">R$&nbsp;100 em crédito<br>na estética</div>
+        <div class="reward-note">Por cada consulta confirmada. Créditos acumulam e podem ser usados em qualquer procedimento estético da clínica.</div>
+      </div>
+      <div class="reward-card">
+        <div class="reward-icon">◈</div>
+        <div class="reward-who">Quem é indicado</div>
+        <div class="reward-benefit">30% de desconto<br>na consulta</div>
+        <div class="reward-note">Válido para a primeira consulta. Aplicado automaticamente ao confirmar o agendamento com o código de indicação.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <div class="faq-section">
+    <div class="section-label">Dúvidas frequentes</div>
+    <h2 class="section-title" style="text-align:left; margin-bottom:40px; font-size:2rem;">Perguntas</h2>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Quantas pessoas posso indicar?</div>
+      <div class="faq-a">Não há limite. Você pode compartilhar seu link com quantas pessoas quiser e acumular R$&nbsp;100 de crédito a cada consulta confirmada.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Quando recebo meu crédito?</div>
+      <div class="faq-a">O crédito de R$&nbsp;100 é liberado assim que a consulta do seu indicado for confirmada e realizada na clínica.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Os créditos acumulam?</div>
+      <div class="faq-a">Sim. Se você indicar 3 pessoas e todas confirmarem consulta, você terá R$&nbsp;300 em crédito disponível para usar quando quiser.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">O desconto de 30% se aplica a quais consultas?</div>
+      <div class="faq-a">Ao agendamento da primeira consulta de avaliação na clínica, realizado através de um link de indicação válido.</div>
+    </div>
+  </div>
+
+  <footer>
+    <p style="font-family:'Cormorant Garamond',serif; font-size:1rem; margin-bottom:8px;">Dr. Samuel Orige · Cirurgia Plástica</p>
+    <p>CRM-SC 17902 · CRM-RS 30484 · Criciúma, SC</p>
+    <p style="margin-top:12px;"><a href="https://instagram.com/drsamuelorige">@drsamuelorige</a></p>
+  </footer>
+
+  <div class="toast" id="toast">Link copiado ✓</div>
+
+  <script>
+    // ── CONFIGURAÇÃO ─────────────────────────────────────────
+    // Substitua pela URL do seu Apps Script após implantar
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/SEU_ID_AQUI/exec';
+    const BASE_LINK = 'https://clinicasamuelorige.com.br/indica/';
+
+    // ── PEGA CÓDIGO DA URL (?code=XXXXX) ────────────────────
+    const urlParams  = new URLSearchParams(window.location.search);
+    const CODIGO     = urlParams.get('code') || '';
+    const IS_INDICADO = !!CODIGO; // veio de um link de indicação?
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (IS_INDICADO) {
+        // Modo indicado: preenche código automaticamente, rola para formulário
+        document.getElementById('codeDisplay').textContent = CODIGO;
+        document.getElementById('linkText').textContent = BASE_LINK + CODIGO;
+        document.getElementById('codigoIndicador').value = CODIGO;
+        document.getElementById('grupoCodigo').style.display = 'none';
+        setTimeout(() => {
+          document.getElementById('indicar').scrollIntoView({ behavior: 'smooth' });
+        }, 800);
+      } else {
+        // Modo indicador: mostra caixa de código genérica
+        document.getElementById('codeDisplay').textContent = 'SEU CÓDIGO';
+        document.getElementById('linkText').textContent = BASE_LINK + 'SEU-CODIGO';
+        document.getElementById('grupoCodigo').style.display = 'block';
+      }
+    });
+
+    // ── ENVIAR INDICAÇÃO ─────────────────────────────────────
+    async function enviarIndicacao() {
+      const nome    = document.getElementById('nomeIndicado').value.trim();
+      const tel     = document.getElementById('telIndicado').value.trim();
+      const codigo  = (document.getElementById('codigoIndicador').value || CODIGO).trim().toUpperCase();
+      const btn     = document.getElementById('btnEnviar');
+      const msg     = document.getElementById('formMsg');
+
+      if (!nome || !tel || !codigo) {
+        mostrarMsg('Por favor, preencha todos os campos.', 'error');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Enviando...';
+      msg.className = 'form-msg';
+
+      try {
+        const resp = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            acao: 'nova_indicacao',
+            codigo_indicador: codigo,
+            nome_indicado: nome,
+            telefone_indicado: tel,
+          }),
+        });
+        const data = await resp.json();
+
+        if (data.ok) {
+          mostrarMsg(
+            `✅ Perfeito, ${nome.split(' ')[0]}! Nossa equipe vai entrar em contato pelo WhatsApp em breve para agendar sua consulta com ${data.desconto_indicado} de desconto.`,
+            'success'
+          );
+          btn.textContent = 'Enviado!';
+        } else {
+          mostrarMsg('❌ ' + (data.erro || 'Erro ao enviar. Tente novamente.'), 'error');
+          btn.disabled = false;
+          btn.textContent = 'Quero meu desconto de 30%';
+        }
+      } catch (err) {
+        mostrarMsg('❌ Erro de conexão. Tente novamente ou ligue para a clínica.', 'error');
+        btn.disabled = false;
+        btn.textContent = 'Quero meu desconto de 30%';
+      }
+    }
+
+    function mostrarMsg(texto, tipo) {
+      const msg = document.getElementById('formMsg');
+      msg.textContent = texto;
+      msg.className = 'form-msg ' + tipo;
+    }
+
+    // ── COPY & SHARE ─────────────────────────────────────────
+    function getLinkCompleto() {
+      const codigo = document.getElementById('codeDisplay').textContent;
+      return BASE_LINK + codigo;
+    }
+
+    function copyLink() {
+      const link = getLinkCompleto();
+      navigator.clipboard.writeText(link).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = link; document.body.appendChild(ta);
+        ta.select(); document.execCommand('copy');
+        document.body.removeChild(ta);
+      });
+      showToast('Link copiado ✓');
+    }
+
+    function shareWhatsapp() {
+      const codigo = document.getElementById('codeDisplay').textContent;
+      const link = getLinkCompleto();
+      const msg = encodeURIComponent(
+        `Oi! Quero te indicar para a Clínica do Dr. Samuel Orige — referência em cirurgia plástica em Santa Catarina.\n\nUse meu link e ganhe 30% de desconto na sua consulta:\n${link}`
+      );
+      window.open('https://wa.me/?text=' + msg, '_blank');
+    }
+
+    function shareNative() {
+      if (navigator.share) {
+        navigator.share({
+          title: 'Programa Indica · Dr. Samuel Orige',
+          text: 'Você foi indicado para a Clínica do Dr. Samuel Orige. Use meu link e ganhe 30% de desconto na consulta.',
+          url: getLinkCompleto(),
+        });
+      } else { copyLink(); }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function toggleFaq(el) {
+      const isOpen = el.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) el.classList.add('open');
+    }
+
+    // ── SCROLL ANIMATIONS ────────────────────────────────────
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = 1;
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.step, .reward-card, .faq-item').forEach(el => {
+      el.style.opacity = 0;
+      el.style.transform = 'translateY(28px)';
+      el.style.transition = 'opacity .6s ease, transform .6s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
