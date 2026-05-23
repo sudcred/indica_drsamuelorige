@@ -347,7 +347,7 @@
     // ── CONFIGURAÇÃO ─────────────────────────────────────────
     // Substitua pela URL do seu Apps Script após implantar
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwyqz3SggIOfwCntknNxiTGTdKBjG9BpAoMTY0GAGHe7r-6EO0LQVty2WcGVGlxgB8L/exec';
-    const BASE_LINK = 'https://clinicasamuelorige.com.br/indica/';
+    const BASE_LINK = 'https://sudcred.github.io/indica_drsamuelorige/?code=';
 
     // ── PEGA CÓDIGO DA URL (?code=XXXXX) ────────────────────
     const urlParams  = new URLSearchParams(window.location.search);
@@ -484,6 +484,10 @@
       el.style.transform = 'translateY(28px)';
       el.style.transition = 'opacity .6s ease, transform .6s ease';
       observer.observe(el);
+    });
+  </script>
+</body>
+</html>
     });
   </script>
 </body>
